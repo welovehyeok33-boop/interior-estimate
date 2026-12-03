@@ -97,10 +97,8 @@ export default function ClarityAnalytics() {
 
   const privacy = pathname === '/privacy';
   if (!clarityBrowserAllowed(typeof navigator === 'undefined' ? {} : navigator)) return null;
-  if (pathname === '/' || !settings?.eligible || (!allowed && !privacy) || (!privacy && settings.consent !== null)) return null;
-  return <aside aria-label="선택적 방문 행동 분석 설정" data-clarity-mask="true" style={privacy
-    ? { margin: '20px 24px', padding: 18, background: C.bg, color: C.textDark, borderRadius: 12 }
-    : { position: 'fixed', bottom: 12, left: 12, right: 12, margin: '0 auto', maxWidth: 520, padding: '14px 16px', zIndex: 1000, background: C.card, color: C.textDark, border: `1px solid ${C.border}`, borderRadius: 14 }}>
+  if (!privacy || !settings?.eligible) return null;
+  return <aside aria-label="선택적 방문 행동 분석 설정" data-clarity-mask="true" style={{ margin: '20px 24px', padding: 18, background: C.bg, color: C.textDark, borderRadius: 12 }}>
     <strong style={{ fontSize: 13 }}>더 편한 폼잇을 위한 방문 행동 분석 (선택)</strong>
     <p style={{ margin: '6px 0 10px', fontSize: 12, lineHeight: 1.65 }}>동의하면 Microsoft Clarity로 클릭·스크롤과 화면 이용 흐름을 분석해요. 모든 화면 글자와 입력 내용은 가립니다. 거부해도 상담 신청은 그대로 이용할 수 있어요. <Link href="/privacy#clarity">자세히 보기</Link></p>
     {privacy && <p role="status" style={{ fontSize: 12 }}>현재 설정: {settings.consent === 'granted' ? '허용' : settings.consent === 'denied' ? '거부' : '선택 전'}</p>}
