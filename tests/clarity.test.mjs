@@ -137,11 +137,15 @@ test('visitor choice persists before loading; rejection never loads; privacy wit
     assert.equal(h.render('/', 'utm_source=naver'), null);
     await settle();
     assert.equal(h.scripts.length, 0);
-    const tree = h.render('/consult', ''); await settle();
+    for (const path of ['/consult', '/consult/step2', '/consult/step3', '/consult/step4', '/estimate/detail', '/blog']) {
+      assert.equal(h.render(path, ''), null);
+      await settle();
+    }
+    const tree = h.render('/privacy', ''); await settle();
     const choice = buttons(tree).find(b => b.props.children === (consent === 'granted' ? '분석 허용' : '거부'));
     assert.ok(choice); choice.props.onClick(); await settle();
     assert.equal(JSON.parse(h.calls.find(c => c?.method === 'POST').body).consent, consent);
-    h.render(); await settle(); assert.equal(h.scripts.length, consent === 'granted' ? 1 : 0);
+    h.render('/consult'); await settle(); assert.equal(h.scripts.length, consent === 'granted' ? 1 : 0);
     if (consent === 'granted') {
       const privacy = h.render('/privacy'); await settle();
       buttons(privacy).find(b => b.props.children === '거부').props.onClick(); await settle();
